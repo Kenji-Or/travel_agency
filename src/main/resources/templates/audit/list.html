@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<body>
+<section>
+    <h2>Journal d'Audit</h2>
+    <p class="text-muted">Historique des actions système (Pattern Singleton & Observer)</p>
+
+    <div class="card shadow-sm mt-3">
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item" th:each="log : ${logs}">
+                    <i class="bi bi-info-circle text-primary me-2"></i>
+                    <span th:text="${log}"></span>
+                </li>
+                <li class="list-group-item text-center text-muted" th:if="${#lists.isEmpty(logs)}">
+                    Aucun événement enregistré pour le moment.
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+</body>
+</html>

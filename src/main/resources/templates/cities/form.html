@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<body>
+<section>
+    <h2 th:text="${city.id == null ? 'Ajouter une Ville' : 'Modifier la ville'}"></h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/cities/save}" th:object="${city}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Nom de la ville</label>
+                    <input type="text" th:field="*{name}" class="form-control" id="name" required>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <a th:href="@{/cities}" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

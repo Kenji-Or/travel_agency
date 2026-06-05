@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<body>
+<section>
+    <h2 th:text="${flight.flightNumber == null ? 'Nouveau Vol' : 'Modifier le Vol ' + flight.flightNumber}"></h2>
+
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <form th:action="@{/flights/save}" th:object="${flight}" method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Numéro de Vol</label>
+                        <input type="text" class="form-control" th:field="*{flightNumber}" th:readonly="${flight.flightNumber != null}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Avion</label>
+                        <select class="form-select" th:field="*{plane.id}" required>
+                            <option th:each="p : ${planes}" th:value="${p.id}" th:text="${p.name}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ville de Départ</label>
+                        <select class="form-select" th:field="*{departureCity.id}" required>
+                            <option th:each="c : ${cities}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Ville d'Arrivée</label>
+                        <select class="form-select" th:field="*{arrivalCity.id}" required>
+                            <option th:each="c : ${cities}" th:value="${c.id}" th:text="${c.name}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Heure de Départ</label>
+                        <input type="datetime-local" class="form-control" th:field="*{departureTime}" 
+                               th:value="${#temporals.format(flight.departureTime, 'yyyy-MM-dd''T''HH:mm')}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Heure d'Arrivée</label>
+                        <input type="datetime-local" class="form-control" th:field="*{arrivalTime}" 
+                               th:value="${#temporals.format(flight.arrivalTime, 'yyyy-MM-dd''T''HH:mm')}" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Statut</label>
+                        <select class="form-select" th:field="*{status}">
+                            <option th:each="s : ${T(com.dev.evaluation.models.FlightStatus).values()}" 
+                                    th:value="${s}" th:text="${s}"></option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">Enregistrer</button>
+                    <a th:href="@{/flights}" class="btn btn-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>

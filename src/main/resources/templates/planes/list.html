@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<body>
+<section>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Liste des Avions</h2>
+        <a th:href="@{/aircrafts/new}" class="btn btn-primary">Ajouter un Avion</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Modèle</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="plane : ${planes}">
+                    <td th:text="${plane.id}"></td>
+                    <td th:text="${plane.name}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: html(content=~{::section})}">
+<body>
+<section>
+    <h2 th:if="${plane.id == null}">Ajouter un Avion</h2>
+    <h2 th:if="${plane.id != null}">Modifier l'avion</h2>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="@{/aircrafts/save}" th:object="${plane}" method="post">
+                <input type="hidden" th:field="*{id}"/>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Modèle / Nom</label>
+                    <input type="text" th:field="*{name}" class="form-control" id="name" required>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                    <a th:href="@{/aircrafts}" class="btn btn-outline-secondary">Annuler</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+</body>
+</html>
